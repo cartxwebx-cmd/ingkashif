@@ -1,0 +1,930 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Process & quality portfolio</title>
+<meta name="claude:search" content="A single-page personal portfolio website for a chemical engineer with a master's in total quality management and ten years in pharmaceutical and cosmeceutical manufacturing. Scroll through a certificate-of-analysis style profile, illustrated lab glassware, a career timeline, a clickable quality lifecycle, filterable case studies and contact details. Light and dark themes. Also called a CV site, resume website or engineer portfolio.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Instrument+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+/* Layout concept: a quality-lab document system. The profile is presented as a certificate of analysis,
+   the sections read like controlled records, and hand-drawn glassware gives the page its imagery. */
+:root{
+  --bg:#F2F6F5; --surface:#FFFFFF; --surface-2:#E6EFED;
+  --text:#0D1E2A; --muted:#4D6570; --line:#D1DDDA;
+  --teal:#0B7F83; --on-teal:#FFFFFF; --teal-soft:#D9EEEC;
+  --amber:#D68A14; --amber-soft:#FBECD0;
+  --rose:#C24A6A; --rose-soft:#F8DEE5;
+  --pass:#1B8A57; --pass-soft:#D8F0E3;
+  --svg-line:#1D3B4A; --glass:rgba(11,127,131,.10);
+  --shadow:0 1px 2px rgba(13,30,42,.06),0 18px 40px -18px rgba(13,30,42,.22);
+  --font-display:'Bricolage Grotesque','Avenir Next','Segoe UI',system-ui,sans-serif;
+  --font-body:'Instrument Sans',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --font-mono:'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#0A161E; --surface:#112431; --surface-2:#172E3C;
+    --text:#E6EFEE; --muted:#9DB4BB; --line:#23394A;
+    --teal:#3CC4C4; --on-teal:#06222A; --teal-soft:#10353B;
+    --amber:#F0B04A; --amber-soft:#3A2C12;
+    --rose:#EE8AA5; --rose-soft:#3A1A26;
+    --pass:#58D494; --pass-soft:#12382A;
+    --svg-line:#8DB2BC; --glass:rgba(60,196,196,.14);
+    --shadow:0 1px 2px rgba(0,0,0,.4),0 18px 40px -18px rgba(0,0,0,.6);
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0A161E; --surface:#112431; --surface-2:#172E3C;
+  --text:#E6EFEE; --muted:#9DB4BB; --line:#23394A;
+  --teal:#3CC4C4; --on-teal:#06222A; --teal-soft:#10353B;
+  --amber:#F0B04A; --amber-soft:#3A2C12;
+  --rose:#EE8AA5; --rose-soft:#3A1A26;
+  --pass:#58D494; --pass-soft:#12382A;
+  --svg-line:#8DB2BC; --glass:rgba(60,196,196,.14);
+  --shadow:0 1px 2px rgba(0,0,0,.4),0 18px 40px -18px rgba(0,0,0,.6);
+  color-scheme:dark;
+}
+
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{margin:0;background:var(--bg);color:var(--text);font:400 16px/1.65 var(--font-body);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:10}
+img,svg{max-width:100%}
+a{color:inherit}
+h1,h2,h3{font-family:var(--font-display);font-weight:700;line-height:1.08;letter-spacing:-.02em;margin:0;text-wrap:balance}
+p{margin:0}
+ul,ol,dl,dd{margin:0;padding:0}
+li{list-style:none}
+:focus-visible{outline:3px solid var(--teal);outline-offset:3px;border-radius:6px}
+
+.wrap{max-width:1160px;margin-inline:auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.section{padding-block:clamp(56px,9vw,108px)}
+.eyebrow{font:500 .78rem/1 var(--font-mono);letter-spacing:.14em;text-transform:uppercase;color:var(--teal);display:flex;align-items:center;gap:10px}
+.eyebrow::before{content:"";width:22px;height:2px;background:currentColor;border-radius:2px}
+.h2{font-size:clamp(1.9rem,3.8vw,3rem);margin-top:14px}
+.lead{font-size:clamp(1.05rem,1.6vw,1.2rem);color:var(--muted);max-width:60ch}
+.mono{font-family:var(--font-mono)}
+
+.skip{position:absolute;left:-999px;top:8px;background:var(--teal);color:var(--on-teal);padding:10px 14px;border-radius:8px;z-index:50}
+.skip:focus{left:16px}
+
+/* Header */
+.site-head{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:saturate(1.4) blur(12px);-webkit-backdrop-filter:saturate(1.4) blur(12px);border-bottom:1px solid var(--line)}
+.head-in{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:64px}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;font:700 1.05rem var(--font-display);letter-spacing:-.01em}
+.mono-tile{width:38px;height:38px;border-radius:10px;background:var(--text);color:var(--bg);display:grid;place-items:center;font:600 .86rem var(--font-mono);letter-spacing:.02em}
+.menu{display:flex;gap:4px;align-items:center}
+.menu a{text-decoration:none;font-weight:500;font-size:.95rem;padding:8px 12px;border-radius:999px;color:var(--muted);transition:color .2s,background .2s}
+.menu a:hover{color:var(--text);background:var(--surface-2)}
+.menu a[aria-current="true"]{color:var(--text);background:var(--surface-2);box-shadow:inset 0 0 0 1px var(--line)}
+.head-tools{display:flex;align-items:center;gap:8px}
+.icon-btn{width:42px;height:42px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--text);display:grid;place-items:center;cursor:pointer;transition:transform .2s,border-color .2s}
+.icon-btn:hover{border-color:var(--teal);transform:translateY(-1px)}
+.burger{display:none}
+@media (max-width:819px){
+  .burger{display:grid}
+  .menu{display:none;position:absolute;left:0;right:0;top:100%;flex-direction:column;align-items:stretch;gap:2px;padding:10px max(16px,env(safe-area-inset-right,0px)) 16px max(16px,env(safe-area-inset-left,0px));background:var(--bg);border-bottom:1px solid var(--line)}
+  .menu a{padding:14px 12px;font-size:1.05rem;border-radius:10px}
+  .site-head.open .menu{display:flex}
+}
+
+/* Buttons */
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 22px;border-radius:999px;font:600 .98rem var(--font-body);text-decoration:none;border:1.5px solid transparent;cursor:pointer;transition:transform .2s,box-shadow .2s,background .2s}
+.btn-primary{background:var(--teal);color:var(--on-teal)}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 10px 24px -10px var(--teal)}
+.btn-ghost{background:transparent;color:var(--text);border-color:var(--line)}
+.btn-ghost:hover{border-color:var(--text);transform:translateY(-2px)}
+.btn svg{transition:transform .2s}
+.btn:hover svg{transform:translateX(3px)}
+
+/* Hero */
+.hero{padding-top:clamp(36px,6vw,72px)}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);gap:clamp(28px,5vw,72px);align-items:center}
+.hero h1{font-size:clamp(2.45rem,5.6vw,4.5rem);margin-top:20px;font-weight:800}
+.hero h1 em{font-style:normal;color:var(--teal)}
+.hero .lead{margin-top:24px}
+.cta-row{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;margin-top:44px;border-top:1px solid var(--line)}
+.fact{padding:18px 16px 0 0}
+.fact+.fact{padding-left:16px;border-left:1px solid var(--line)}
+.fact b{display:block;font:700 clamp(1.5rem,2.6vw,2.1rem)/1 var(--font-display);letter-spacing:-.02em}
+.fact span{display:block;margin-top:8px;font-size:.88rem;color:var(--muted);line-height:1.4}
+
+.coa{position:relative;background:var(--surface);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);overflow:hidden}
+.coa-top{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center;padding:16px 20px;background:var(--surface-2);border-bottom:1px solid var(--line);font:500 .72rem/1.3 var(--font-mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.coa-top b{color:var(--text);font-weight:500}
+.coa-id{padding:18px 20px 6px}
+.coa-id small{font:500 .72rem var(--font-mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.coa-id h2{font-size:1.5rem;margin-top:6px}
+.coa-rows{padding:6px 20px 74px}
+.coa-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 14px;align-items:center;padding:14px 0;border-bottom:1px dashed var(--line)}
+.coa-row:last-child{border-bottom:0}
+.coa-test{font:500 .72rem var(--font-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.coa-spec{font-weight:600;grid-column:1;line-height:1.35}
+.pill{grid-column:2;grid-row:1 / span 2;font:500 .72rem var(--font-mono);letter-spacing:.06em;text-transform:uppercase;padding:6px 10px;border-radius:999px;background:var(--pass-soft);color:var(--pass);white-space:nowrap}
+.stamp{position:absolute;right:18px;bottom:18px;transform:rotate(-8deg);border:2.5px double var(--pass);color:var(--pass);border-radius:10px;padding:8px 14px;font:600 .8rem/1.2 var(--font-mono);letter-spacing:.14em;text-align:center;text-transform:uppercase;animation:stampIn .7s cubic-bezier(.2,1.4,.4,1) .3s backwards}
+.stamp small{display:block;font-weight:400;letter-spacing:.1em;font-size:.62rem;margin-top:3px}
+@keyframes stampIn{from{transform:rotate(-8deg) scale(1.6);opacity:.2}to{transform:rotate(-8deg) scale(1);opacity:1}}
+
+@media (max-width:899px){
+  .hero-grid{grid-template-columns:minmax(0,1fr)}
+  .facts{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media (max-width:520px){
+  .facts{grid-template-columns:minmax(0,1fr)}
+  .fact+.fact{padding-left:0;border-left:0;border-top:1px solid var(--line);margin-top:16px;padding-top:16px}
+  .fact{padding-right:0}
+}
+
+/* Shelf illustration */
+.shelf-wrap{margin-top:clamp(36px,6vw,72px);background:linear-gradient(to bottom,transparent 0,transparent 78%,var(--surface-2) 78%)}
+.shelf{display:block;width:100%;height:clamp(130px,19vw,240px)}
+.s-line{fill:none;stroke:var(--svg-line);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.s-glass{fill:var(--glass);stroke:var(--svg-line);stroke-width:2;stroke-linejoin:round}
+.s-surf{fill:var(--surface);stroke:var(--svg-line);stroke-width:2;stroke-linejoin:round}
+.s-cream{fill:var(--amber-soft);stroke:var(--svg-line);stroke-width:2;stroke-linejoin:round}
+.s-teal{fill:var(--teal);stroke:var(--svg-line);stroke-width:2;stroke-linejoin:round}
+.s-amber{fill:var(--amber);stroke:var(--svg-line);stroke-width:2;stroke-linejoin:round}
+.s-rose{fill:var(--rose);stroke:var(--svg-line);stroke-width:2;stroke-linejoin:round}
+.s-leaf{fill:var(--pass);opacity:.85;stroke:var(--svg-line);stroke-width:2;stroke-linejoin:round}
+.s-lt{fill:var(--teal);opacity:.78}
+.s-la{fill:var(--amber);opacity:.85}
+.s-lr{fill:var(--rose);opacity:.8}
+.s-fill-t{fill:var(--teal)} .s-fill-a{fill:var(--amber)} .s-fill-r{fill:var(--rose)} .s-fill-p{fill:var(--pass)}
+.s-text{fill:var(--svg-line)}
+.s-dash{stroke-dasharray:5 5}
+.s-bench{fill:var(--surface-2)}
+.s-shine{fill:none;stroke:#fff;stroke-width:3;stroke-linecap:round;opacity:.55}
+.wave{animation:wave 4.5s linear infinite}
+@keyframes wave{to{transform:translateX(-100px)}}
+.bubble{animation:rise 3.4s ease-in infinite;transform-box:fill-box}
+.bubble.b2{animation-delay:1.1s}.bubble.b3{animation-delay:2.2s}
+@keyframes rise{0%{transform:translateY(0);opacity:0}20%{opacity:.9}100%{transform:translateY(-70px);opacity:0}}
+.float{animation:float 5s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-8px)}}
+
+/* About */
+.about-grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(28px,5vw,80px);margin-top:28px}
+.about-copy{display:grid;gap:18px;font-size:1.08rem}
+.about-copy p{color:var(--muted)}
+.about-copy p:first-child{color:var(--text);font-size:1.25rem;line-height:1.5}
+.principles{display:grid;gap:0;border-top:1px solid var(--line)}
+.principle{padding:20px 0;border-bottom:1px solid var(--line)}
+.principle dt{font:700 1.15rem var(--font-display);letter-spacing:-.01em}
+.principle dd{margin-top:6px;color:var(--muted);font-size:.98rem}
+.principle dt span{font:500 .72rem var(--font-mono);letter-spacing:.1em;text-transform:uppercase;color:var(--teal);display:block;margin-bottom:6px}
+@media (max-width:819px){.about-grid{grid-template-columns:minmax(0,1fr)}}
+
+/* Domains */
+.domains{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin-top:40px}
+.domain{border-radius:22px;padding:clamp(22px,3vw,34px);display:flex;flex-direction:column;gap:22px;min-width:0}
+.domain.pharma{background:var(--teal-soft)}
+.domain.cosme{background:var(--rose-soft)}
+.domain svg{display:block;width:100%;height:auto;max-height:210px}
+.domain h3{font-size:1.7rem}
+.domain .sub{color:var(--muted);margin-top:8px}
+.domain ul{display:grid;gap:10px;margin-top:6px}
+.domain li{position:relative;padding-left:26px;line-height:1.5}
+.domain li::before{content:"";position:absolute;left:2px;top:.5em;width:12px;height:7px;border-left:2.5px solid currentColor;border-bottom:2.5px solid currentColor;transform:rotate(-45deg) scale(.9)}
+.domain.pharma li::before{color:var(--teal)}
+.domain.cosme li::before{color:var(--rose)}
+@media (max-width:819px){.domains{grid-template-columns:minmax(0,1fr)}}
+
+/* Experience */
+.exp-grid{display:grid;grid-template-columns:minmax(0,.7fr) minmax(0,1.3fr);gap:clamp(28px,5vw,80px)}
+.exp-intro{position:sticky;top:calc(96px + env(safe-area-inset-top,0px));align-self:start}
+.exp-intro .lead{margin-top:18px}
+.timeline{position:relative;display:grid;gap:34px;padding-left:34px}
+.timeline::before{content:"";position:absolute;left:7px;top:8px;bottom:8px;width:2px;background:linear-gradient(var(--teal),var(--line))}
+.job{position:relative;min-width:0}
+.job::before{content:"";position:absolute;left:-34px;top:7px;width:16px;height:16px;border-radius:50%;background:var(--bg);border:3px solid var(--teal)}
+.job:first-child::before{background:var(--teal)}
+.when{font:500 .8rem var(--font-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--teal)}
+.job h3{font-size:1.4rem;margin-top:8px}
+.org{color:var(--muted);margin-top:4px;font-weight:500}
+.job ul{display:grid;gap:8px;margin-top:14px}
+.job li{position:relative;padding-left:18px;color:var(--text);line-height:1.55}
+.job li::before{content:"";position:absolute;left:0;top:.7em;width:7px;height:2px;background:var(--muted)}
+.edu{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:8px}
+.edu-card{border:1px solid var(--line);background:var(--surface);border-radius:14px;padding:18px 20px}
+.edu-card small{font:500 .72rem var(--font-mono);letter-spacing:.1em;text-transform:uppercase;color:var(--teal)}
+.edu-card b{display:block;font:700 1.1rem/1.3 var(--font-display);margin-top:6px}
+.edu-card span{display:block;color:var(--muted);font-size:.92rem;margin-top:4px}
+@media (max-width:899px){.exp-grid{grid-template-columns:minmax(0,1fr)}.exp-intro{position:static}}
+@media (max-width:520px){.edu{grid-template-columns:minmax(0,1fr)}}
+
+/* Process tabs */
+.process{background:var(--text);color:var(--bg)}
+.process .eyebrow{color:var(--amber)}
+.process .lead{color:color-mix(in srgb,var(--bg) 72%,transparent)}
+.stages{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0;margin-top:40px;position:relative}
+.stage{position:relative;text-align:left;background:none;border:0;color:inherit;font:inherit;cursor:pointer;padding:34px 12px 18px 0;min-width:0}
+.stage::before{content:"";position:absolute;left:0;top:9px;right:0;height:2px;background:color-mix(in srgb,var(--bg) 25%,transparent)}
+.stage::after{content:"";position:absolute;left:0;top:0;width:20px;height:20px;border-radius:50%;background:var(--text);border:3px solid color-mix(in srgb,var(--bg) 40%,transparent);transition:.25s}
+.stage:hover::after{border-color:var(--amber)}
+.stage[aria-selected="true"]::after{background:var(--amber);border-color:var(--amber);box-shadow:0 0 0 6px color-mix(in srgb,var(--amber) 25%,transparent)}
+.stage .n{font:500 .72rem var(--font-mono);letter-spacing:.12em;color:color-mix(in srgb,var(--bg) 55%,transparent)}
+.stage .t{display:block;margin-top:6px;font:600 1rem/1.25 var(--font-display);color:color-mix(in srgb,var(--bg) 70%,transparent);transition:color .2s}
+.stage[aria-selected="true"] .t{color:var(--bg)}
+.stage:focus-visible{outline-color:var(--amber)}
+.stage-panel{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(24px,5vw,64px);margin-top:28px;padding:clamp(22px,3.5vw,40px);border-radius:20px;background:color-mix(in srgb,var(--bg) 7%,transparent);border:1px solid color-mix(in srgb,var(--bg) 16%,transparent)}
+.stage-panel h3{font-size:clamp(1.5rem,2.6vw,2.1rem)}
+.stage-panel p{margin-top:14px;color:color-mix(in srgb,var(--bg) 78%,transparent);max-width:56ch}
+.stage-panel h4{margin:0 0 12px;font:500 .74rem var(--font-mono);letter-spacing:.12em;text-transform:uppercase;color:var(--amber)}
+.stage-panel ul{display:grid;gap:10px}
+.stage-panel li{padding-left:22px;position:relative;line-height:1.5}
+.stage-panel li::before{content:"";position:absolute;left:0;top:.55em;width:10px;height:10px;border-radius:50%;border:2px solid var(--amber)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.chip{font:500 .76rem var(--font-mono);letter-spacing:.04em;padding:6px 11px;border-radius:999px;border:1px solid color-mix(in srgb,var(--bg) 28%,transparent);color:color-mix(in srgb,var(--bg) 85%,transparent)}
+@media (max-width:899px){
+  .stages{grid-template-columns:minmax(0,1fr);gap:0}
+  .stage{padding:14px 0 14px 40px;border-bottom:1px solid color-mix(in srgb,var(--bg) 14%,transparent)}
+  .stage::before{display:none}
+  .stage::after{top:50%;margin-top:-10px}
+  .stage-panel{grid-template-columns:minmax(0,1fr)}
+}
+
+/* Skills */
+.skills{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;margin-top:40px;border-top:2px solid var(--text)}
+.skill-col{padding:22px 20px 8px 0;min-width:0}
+.skill-col+.skill-col{padding-left:20px;border-left:1px solid var(--line)}
+.skill-col h3{font-size:1.15rem}
+.skill-col small{display:block;font:500 .72rem var(--font-mono);letter-spacing:.1em;text-transform:uppercase;color:var(--teal);margin-bottom:8px}
+.skill-col ul{display:grid;gap:0;margin-top:14px}
+.skill-col li{padding:9px 0;border-top:1px solid var(--line);font-size:.96rem}
+@media (max-width:999px){
+  .skills{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .skill-col:nth-child(3){padding-left:0;border-left:0}
+  .skill-col:nth-child(n+3){border-top:1px solid var(--line);margin-top:10px;padding-top:26px}
+}
+@media (max-width:560px){
+  .skills{grid-template-columns:minmax(0,1fr)}
+  .skill-col,.skill-col+.skill-col{padding-left:0;border-left:0}
+  .skill-col+.skill-col{border-top:1px solid var(--line);margin-top:10px;padding-top:26px}
+}
+
+/* Work */
+.work-head{display:flex;flex-wrap:wrap;gap:20px;justify-content:space-between;align-items:flex-end}
+.filters{display:flex;flex-wrap:wrap;gap:8px}
+.filter{min-height:42px;padding:0 18px;border-radius:999px;border:1.5px solid var(--line);background:var(--surface);color:var(--text);font:600 .92rem var(--font-body);cursor:pointer;transition:.2s}
+.filter:hover{border-color:var(--text)}
+.filter[aria-pressed="true"]{background:var(--text);color:var(--bg);border-color:var(--text)}
+.projects{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:36px}
+.proj{display:flex;flex-direction:column;background:var(--surface);border:1px solid var(--line);border-radius:18px;overflow:hidden;transition:transform .25s,box-shadow .25s,border-color .25s;min-width:0}
+.proj:hover{transform:translateY(-4px);box-shadow:var(--shadow);border-color:var(--teal)}
+.thumb{aspect-ratio:8/5;display:grid;place-items:center;padding:14px}
+.thumb svg{width:100%;height:100%}
+.thumb.t{background:var(--teal-soft)}.thumb.r{background:var(--rose-soft)}.thumb.a{background:var(--amber-soft)}
+.proj-body{padding:20px 22px 24px;display:flex;flex-direction:column;gap:12px}
+.tag{font:500 .72rem var(--font-mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.proj h3{font-size:1.25rem;line-height:1.2}
+.cas{display:grid;gap:10px;margin-top:4px}
+.cas dt{font:500 .7rem var(--font-mono);letter-spacing:.1em;text-transform:uppercase;color:var(--teal)}
+.cas dd{font-size:.94rem;color:var(--muted);line-height:1.5;margin-top:2px}
+.note{margin-top:28px;font-size:.9rem;color:var(--muted)}
+@media (max-width:999px){.projects{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:620px){.projects{grid-template-columns:minmax(0,1fr)}}
+
+/* Contact */
+.contact{background:var(--teal-soft)}
+.contact-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,80px);align-items:start}
+.contact h2{font-size:clamp(2.2rem,5vw,4rem);margin-top:16px}
+.contact .lead{margin-top:20px;color:var(--text);opacity:.8}
+.cards{display:grid;gap:12px}
+.ccard{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:16px 18px;display:flex;align-items:center;justify-content:space-between;gap:14px;min-width:0}
+.ccard>div{min-width:0}
+.ccard small{display:block;font:500 .7rem var(--font-mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.ccard strong{display:block;margin-top:4px;font-weight:600;overflow-wrap:anywhere}
+.copy{flex:none;min-height:40px;padding:0 16px;border-radius:999px;border:1.5px solid var(--line);background:transparent;color:var(--text);font:600 .86rem var(--font-body);cursor:pointer;transition:.2s}
+.copy:hover{border-color:var(--teal);color:var(--teal)}
+.copy.done{background:var(--pass);border-color:var(--pass);color:var(--bg)}
+@media (max-width:819px){.contact-grid{grid-template-columns:minmax(0,1fr)}}
+
+.foot{padding-block:28px;border-top:1px solid var(--line)}
+.foot-in{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:center;font-size:.9rem;color:var(--muted)}
+.foot a{text-decoration:none;font-weight:600;color:var(--text)}
+.foot a:hover{color:var(--teal)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important;transition:none!important}
+}
+</style>
+
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-head" id="top">
+  <div class="wrap head-in">
+    <a class="brand" href="#top" aria-label="Back to top"><span class="mono-tile">YN</span><span>Your Name</span></a>
+    <nav class="menu" id="menu" aria-label="Sections">
+      <a href="#about">About</a>
+      <a href="#domains">Domains</a>
+      <a href="#experience">Experience</a>
+      <a href="#process">Process</a>
+      <a href="#work">Work</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <div class="head-tools">
+      <button class="icon-btn" id="themeBtn" type="button" aria-label="Switch colour theme">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3v18" /><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg>
+      </button>
+      <button class="icon-btn burger" id="burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="menu">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+
+<!-- HERO -->
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <p class="eyebrow">Chemical engineer · MS Total Quality Management</p>
+      <h1>I turn complex chemistry into <em>consistent, compliant</em> products.</h1>
+      <p class="lead">Ten years in pharmaceutical and cosmeceutical manufacturing. I build quality into the process itself, from tech transfer to batch release, so audits become routine.</p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="#work">See selected work
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <a class="btn btn-ghost" href="#contact">Get in touch</a>
+      </div>
+      <div class="facts">
+        <div class="fact"><b>10+ years</b><span>in regulated manufacturing</span></div>
+        <div class="fact"><b>MS, TQM</b><span>Total Quality Management</span></div>
+        <div class="fact"><b>2 sectors</b><span>Pharmaceuticals and cosmeceuticals</span></div>
+      </div>
+    </div>
+
+    <aside class="coa" aria-label="Professional profile as a certificate of analysis">
+      <div class="coa-top"><span>Certificate of analysis</span><b>Doc. PRF-2026</b></div>
+      <div class="coa-id">
+        <small>Material</small>
+        <h2>Professional profile</h2>
+      </div>
+      <div class="coa-rows">
+        <div class="coa-row"><span class="coa-test">Discipline</span><span class="coa-spec">Chemical engineering</span><span class="pill">Complies</span></div>
+        <div class="coa-row"><span class="coa-test">Postgraduate</span><span class="coa-spec">MS, Total Quality Management</span><span class="pill">Complies</span></div>
+        <div class="coa-row"><span class="coa-test">Sectors</span><span class="coa-spec">Pharmaceutical · Cosmeceutical</span><span class="pill">Complies</span></div>
+        <div class="coa-row"><span class="coa-test">Quality systems</span><span class="coa-spec">GMP, CAPA, change control, validation</span><span class="pill">Complies</span></div>
+        <div class="coa-row"><span class="coa-test">Inspection readiness</span><span class="coa-spec">Documentation that stands on its own</span><span class="pill">Complies</span></div>
+      </div>
+      <div class="stamp">Approved<small>Quality assurance</small></div>
+    </aside>
+  </div>
+
+  <!-- Illustrated bench -->
+  <div class="shelf-wrap" aria-hidden="false">
+    <svg class="shelf" viewBox="0 0 1200 240" preserveAspectRatio="xMidYMax slice" role="img" aria-label="Illustration of laboratory glassware, a dropper bottle, a cosmetic jar and capsules on a bench">
+      <defs>
+        <clipPath id="flaskClip"><path d="M580 42V95L520 192Q516 200 526 200H674Q684 200 680 192L620 95V42Z"/></clipPath>
+        <clipPath id="beakerClip"><path d="M322 90V190Q322 198 330 198H390Q398 198 398 190V90Z"/></clipPath>
+        <clipPath id="dropClip"><rect x="802" y="132" width="56" height="66" rx="10"/></clipPath>
+      </defs>
+      <rect class="s-bench" x="0" y="201" width="1200" height="39"/>
+      <line class="s-line" x1="0" y1="201" x2="1200" y2="201"/>
+
+      <!-- test tube rack -->
+      <g>
+        <path class="s-glass" d="M112 104V176a9 9 0 0 0 18 0V104"/>
+        <path class="s-lt" d="M112 130V176a9 9 0 0 0 18 0V130Z"/>
+        <path class="s-glass" d="M142 104V176a9 9 0 0 0 18 0V104"/>
+        <path class="s-la" d="M142 142V176a9 9 0 0 0 18 0V142Z"/>
+        <path class="s-glass" d="M172 104V176a9 9 0 0 0 18 0V104"/>
+        <path class="s-lr" d="M172 122V176a9 9 0 0 0 18 0V122Z"/>
+        <path class="s-glass" d="M202 104V176a9 9 0 0 0 18 0V104"/>
+        <path class="s-lt" d="M202 136V176a9 9 0 0 0 18 0V136Z"/>
+        <path class="s-line" d="M112 104V176a9 9 0 0 0 18 0V104M142 104V176a9 9 0 0 0 18 0V104M172 104V176a9 9 0 0 0 18 0V104M202 104V176a9 9 0 0 0 18 0V104"/>
+        <rect class="s-surf" x="96" y="118" width="140" height="8" rx="3"/>
+        <line class="s-line" x1="100" y1="126" x2="100" y2="200"/><line class="s-line" x1="232" y1="126" x2="232" y2="200"/>
+        <rect class="s-surf" x="96" y="186" width="140" height="8" rx="3"/>
+      </g>
+
+      <!-- beaker -->
+      <g>
+        <path class="s-glass" d="M322 90V190Q322 198 330 198H390Q398 198 398 190V90Z"/>
+        <g clip-path="url(#beakerClip)"><rect class="s-la" x="320" y="138" width="80" height="62"/></g>
+        <path class="s-line" d="M314 86H330M322 90V190Q322 198 330 198H390Q398 198 398 190V90M390 86H406"/>
+        <path class="s-line" d="M398 108H386M398 128H388M398 148H386M398 168H388"/>
+        <path class="s-shine" d="M332 104V170"/>
+      </g>
+
+      <!-- Erlenmeyer flask -->
+      <g>
+        <path class="s-glass" d="M580 42V95L520 192Q516 200 526 200H674Q684 200 680 192L620 95V42Z"/>
+        <g clip-path="url(#flaskClip)">
+          <rect class="s-lt" x="500" y="152" width="200" height="60"/>
+          <g transform="translate(480,142)"><g class="wave"><path class="s-lt" d="M0 10Q25 0 50 10T100 10T150 10T200 10T250 10T300 10T350 10T400 10V70H0Z"/></g></g>
+          <circle class="bubble s-fill-t" style="fill:#fff;opacity:.8" cx="592" cy="188" r="3.2"/>
+          <circle class="bubble b2" style="fill:#fff;opacity:.8" cx="610" cy="182" r="4.2"/>
+          <circle class="bubble b3" style="fill:#fff;opacity:.8" cx="600" cy="190" r="2.6"/>
+        </g>
+        <path class="s-line" d="M580 42V95L520 192Q516 200 526 200H674Q684 200 680 192L620 95V42"/>
+        <rect class="s-surf" x="572" y="34" width="56" height="9" rx="4.5"/>
+        <path class="s-line" d="M560 150H574M552 168H570"/>
+        <path class="s-shine" d="M548 170L568 130"/>
+      </g>
+
+      <!-- floating molecule -->
+      <g class="float" transform="translate(740,92)">
+        <polygon class="s-line" points="28,0 14,24.2 -14,24.2 -28,0 -14,-24.2 14,-24.2"/>
+        <path class="s-line" d="M20 -3.5L10 -20.6M-10 -20.6L-20 -3.5"/>
+        <line class="s-line" x1="28" y1="0" x2="52" y2="0"/><circle class="s-amber" cx="58" cy="0" r="8"/>
+        <line class="s-line" x1="-14" y1="-24.2" x2="-26" y2="-46"/><circle class="s-teal" cx="-29" cy="-52" r="8"/>
+        <line class="s-line" x1="14" y1="24.2" x2="26" y2="44"/><circle class="s-rose" cx="29" cy="50" r="7"/>
+      </g>
+
+      <!-- dropper bottle -->
+      <g>
+        <rect class="s-glass" x="802" y="132" width="56" height="66" rx="10"/>
+        <g clip-path="url(#dropClip)"><rect class="s-lr" x="800" y="154" width="60" height="46"/></g>
+        <rect class="s-glass" x="802" y="132" width="56" height="66" rx="10" style="fill:none"/>
+        <rect class="s-surf" x="822" y="116" width="16" height="18" rx="2"/>
+        <rect class="s-teal" x="817" y="108" width="26" height="10" rx="3"/>
+        <rect class="s-rose" x="820" y="74" width="20" height="36" rx="10"/>
+        <line class="s-line" x1="830" y1="134" x2="830" y2="186"/>
+        <rect class="s-surf" x="810" y="160" width="40" height="28" rx="3"/>
+        <path class="s-line" d="M816 168H844M816 174H838M816 180H842" style="stroke-width:1.5"/>
+      </g>
+
+      <!-- cream jar -->
+      <g>
+        <rect class="s-cream" x="912" y="160" width="76" height="40" rx="8"/>
+        <rect class="s-teal" x="908" y="142" width="84" height="20" rx="6"/>
+        <path class="s-line" d="M924 146V158M936 146V158M948 146V158M960 146V158M972 146V158" style="stroke-width:1.4;opacity:.55"/>
+        <path class="s-line" d="M930 180H970" style="stroke-width:1.5"/>
+      </g>
+
+      <!-- tablet and capsules -->
+      <g>
+        <circle class="s-surf" cx="1030" cy="190" r="11"/><line class="s-line" x1="1022" y1="190" x2="1038" y2="190"/>
+        <g transform="translate(1078,180) rotate(-28)">
+          <path class="s-teal" d="M0 -12H-20a12 12 0 0 0 0 24H0Z"/><path class="s-amber" d="M0 -12H20a12 12 0 0 1 0 24H0Z"/>
+        </g>
+        <g transform="translate(1138,186) rotate(8)">
+          <path class="s-surf" d="M0 -12H-20a12 12 0 0 0 0 24H0Z"/><path class="s-rose" d="M0 -12H20a12 12 0 0 1 0 24H0Z"/>
+        </g>
+      </g>
+    </svg>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="section" id="about">
+  <div class="wrap">
+    <p class="eyebrow">About</p>
+    <h2 class="h2">Quality is a design decision, not an inspection step.</h2>
+    <div class="about-grid">
+      <div class="about-copy">
+        <p>I am a chemical engineer who spent a decade where chemistry meets regulation: pharmaceutical plants and cosmeceutical production floors where a small drift in a process shows up as a deviation, a complaint or an inspection finding.</p>
+        <p>My master's in Total Quality Management shaped how I work. I prefer to understand the process well enough that problems do not occur, measure before changing anything, and write procedures that operators can follow without a manual.</p>
+        <p>I am most useful where quality systems, process knowledge and people meet: investigations that find the real cause, validation that is risk-based and defensible, and improvement projects that survive after I leave the room.</p>
+      </div>
+      <dl class="principles">
+        <div class="principle"><dt><span>Principle</span>Prevent before you detect</dt><dd>Risk assessment during development removes more defects than any final test.</dd></div>
+        <div class="principle"><dt><span>Principle</span>Let the data decide</dt><dd>Trend, chart and verify. Opinions start an investigation; evidence closes it.</dd></div>
+        <div class="principle"><dt><span>Principle</span>Document what really happens</dt><dd>A procedure that differs from practice is a finding waiting to be written.</dd></div>
+      </dl>
+    </div>
+  </div>
+</section>
+
+<!-- DOMAINS -->
+<section class="section" id="domains" style="padding-top:0">
+  <div class="wrap">
+    <p class="eyebrow">Domains</p>
+    <h2 class="h2">Two regulated worlds, one quality mindset.</h2>
+    <div class="domains">
+      <article class="domain pharma">
+        <svg viewBox="0 0 360 190" role="img" aria-label="Illustration of a blister pack, a capsule and a molecule">
+          <line class="s-line" x1="10" y1="168" x2="350" y2="168"/>
+          <rect class="s-surf" x="26" y="34" width="180" height="116" rx="12"/>
+          <g>
+            <circle class="s-glass" cx="68" cy="68" r="17"/><circle class="s-glass" cx="116" cy="68" r="17"/><circle class="s-glass" cx="164" cy="68" r="17"/>
+            <circle class="s-glass" cx="68" cy="116" r="17"/><circle class="s-glass" cx="116" cy="116" r="17"/><circle class="s-glass" cx="164" cy="116" r="17"/>
+            <circle class="s-fill-t" cx="68" cy="68" r="9"/><circle class="s-fill-a" cx="116" cy="68" r="9"/><circle class="s-fill-t" cx="164" cy="68" r="9"/>
+            <circle class="s-fill-a" cx="68" cy="116" r="9"/><circle class="s-fill-t" cx="116" cy="116" r="9"/>
+            <path class="s-line s-dash" d="M150 116h28" style="opacity:.4"/>
+          </g>
+          <g transform="translate(278,62) rotate(-32)">
+            <path class="s-teal" d="M0 -17H-34a17 17 0 0 0 0 34H0Z"/><path class="s-amber" d="M0 -17H34a17 17 0 0 1 0 34H0Z"/>
+            <path class="s-shine" d="M-30 -9H-8"/>
+          </g>
+          <g transform="translate(290,128)">
+            <polygon class="s-surf" points="28,0 14,24.2 -14,24.2 -28,0 -14,-24.2 14,-24.2"/>
+            <line class="s-line" x1="28" y1="0" x2="48" y2="0"/><circle class="s-rose" cx="54" cy="0" r="7"/>
+            <line class="s-line" x1="-14" y1="-24.2" x2="-24" y2="-42"/><circle class="s-amber" cx="-27" cy="-47" r="7"/>
+          </g>
+        </svg>
+        <div>
+          <h3>Pharmaceuticals</h3>
+          <p class="sub">Where a deviation is a patient-safety question and every record must hold up to inspection.</p>
+        </div>
+        <ul>
+          <li>Process and cleaning validation across the lifecycle</li>
+          <li>Deviations, OOS and CAPA with effectiveness checks</li>
+          <li>Batch record design, review and release support</li>
+          <li>Change control and risk assessment under ICH Q9</li>
+          <li>Regulatory and customer inspection readiness</li>
+        </ul>
+      </article>
+
+      <article class="domain cosme">
+        <svg viewBox="0 0 360 190" role="img" aria-label="Illustration of a dropper bottle, a cream jar and a leaf">
+          <defs><clipPath id="domClip"><rect x="40" y="72" width="64" height="86" rx="12"/></clipPath></defs>
+          <line class="s-line" x1="10" y1="168" x2="350" y2="168"/>
+          <g transform="translate(0,10)">
+            <rect class="s-glass" x="40" y="72" width="64" height="86" rx="12"/>
+            <g clip-path="url(#domClip)"><rect class="s-lr" x="38" y="98" width="68" height="62"/></g>
+            <rect class="s-surf" x="64" y="52" width="16" height="22" rx="2"/>
+            <rect class="s-teal" x="58" y="44" width="28" height="10" rx="3"/>
+            <rect class="s-rose" x="61" y="8" width="22" height="38" rx="11"/>
+            <rect class="s-surf" x="50" y="108" width="44" height="36" rx="4"/>
+            <path class="s-line" d="M57 118H87M57 126H81M57 134H85" style="stroke-width:1.5"/>
+          </g>
+          <g>
+            <rect class="s-cream" x="140" y="120" width="104" height="48" rx="10"/>
+            <rect class="s-teal" x="134" y="96" width="116" height="26" rx="8"/>
+            <path class="s-line" d="M150 100V118M166 100V118M182 100V118M198 100V118M214 100V118M230 100V118" style="stroke-width:1.4;opacity:.5"/>
+            <path class="s-line" d="M168 146H216" style="stroke-width:1.6"/>
+          </g>
+          <path class="s-leaf" d="M284 168C274 130 294 88 326 72C338 108 324 150 284 168Z"/>
+          <path class="s-line" d="M284 168C294 134 308 104 326 72"/>
+          <path class="s-leaf" d="M300 168C310 148 330 140 348 142C344 160 326 170 300 168Z" style="opacity:.6"/>
+          <path class="s-fill-a" d="M200 40c-9 14-14 21-14 28a14 14 0 0 0 28 0c0-7-5-14-14-28z" style="stroke:var(--svg-line);stroke-width:2"/>
+        </svg>
+        <div>
+          <h3>Cosmeceuticals</h3>
+          <p class="sub">Where formulation science meets consumer claims, and consistency is the product.</p>
+        </div>
+        <ul>
+          <li>Formulation scale-up and emulsion process control</li>
+          <li>GMP systems aligned with ISO 22716</li>
+          <li>Stability, preservation and microbial control programmes</li>
+          <li>Raw material and supplier qualification</li>
+          <li>Complaint investigation and claim-support documentation</li>
+        </ul>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section class="section" id="experience" style="padding-top:0">
+  <div class="wrap exp-grid">
+    <div class="exp-intro">
+      <p class="eyebrow">Experience</p>
+      <h2 class="h2">A decade on the production floor and in the quality office.</h2>
+      <p class="lead">Roles moved from the process side into quality systems, which is why I can read a batch record and a control chart with equal ease.</p>
+    </div>
+    <div>
+      <ol class="timeline">
+        <li class="job">
+          <p class="when">2022 – Present</p>
+          <h3>Senior Quality &amp; Process Engineer</h3>
+          <p class="org">Pharmaceutical manufacturer</p>
+          <ul>
+            <li>Lead deviation, OOS and CAPA investigations using structured root cause tools.</li>
+            <li>Own the validation programme for processes, equipment and cleaning.</li>
+            <li>Run internal audits and prepare the site for regulatory and customer inspections.</li>
+            <li>Coach production teams on batch record discipline and data integrity.</li>
+          </ul>
+        </li>
+        <li class="job">
+          <p class="when">2019 – 2022</p>
+          <h3>Quality Systems Engineer</h3>
+          <p class="org">Cosmeceutical manufacturer</p>
+          <ul>
+            <li>Built and maintained the quality management system against ISO 22716.</li>
+            <li>Introduced statistical process control on critical emulsion parameters.</li>
+            <li>Qualified suppliers and set raw material specifications with R&amp;D.</li>
+            <li>Managed change control, stability monitoring and complaint trending.</li>
+          </ul>
+        </li>
+        <li class="job">
+          <p class="when">2016 – 2019</p>
+          <h3>Process Engineer</h3>
+          <p class="org">Pharmaceutical manufacturer</p>
+          <ul>
+            <li>Supported scale-up and technology transfer from development to commercial batches.</li>
+            <li>Optimised yield and cycle time on liquid and semi-solid dosage lines.</li>
+            <li>Wrote and revised SOPs and master batch records with operators.</li>
+          </ul>
+        </li>
+      </ol>
+      <div class="edu" style="margin-top:44px">
+        <div class="edu-card"><small>Postgraduate</small><b>Master's in Total Quality Management</b><span>Quality systems, statistics, continuous improvement</span></div>
+        <div class="edu-card"><small>Undergraduate</small><b>Bachelor's in Chemical Engineering</b><span>Process design, thermodynamics, reaction engineering</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section class="section process" id="process">
+  <div class="wrap">
+    <p class="eyebrow">Process</p>
+    <h2 class="h2" style="max-width:20ch">Quality across the product lifecycle.</h2>
+    <p class="lead" style="margin-top:18px">Select a stage to see where I step in and which tools I use.</p>
+
+    <div class="stages" role="tablist" aria-label="Lifecycle stages">
+      <button class="stage" role="tab" id="tab-0" aria-selected="true" aria-controls="panel" type="button"><span class="n">STAGE 1</span><span class="t">Development &amp; tech transfer</span></button>
+      <button class="stage" role="tab" id="tab-1" aria-selected="false" aria-controls="panel" tabindex="-1" type="button"><span class="n">STAGE 2</span><span class="t">Materials &amp; suppliers</span></button>
+      <button class="stage" role="tab" id="tab-2" aria-selected="false" aria-controls="panel" tabindex="-1" type="button"><span class="n">STAGE 3</span><span class="t">Manufacturing &amp; validation</span></button>
+      <button class="stage" role="tab" id="tab-3" aria-selected="false" aria-controls="panel" tabindex="-1" type="button"><span class="n">STAGE 4</span><span class="t">Release &amp; stability</span></button>
+      <button class="stage" role="tab" id="tab-4" aria-selected="false" aria-controls="panel" tabindex="-1" type="button"><span class="n">STAGE 5</span><span class="t">Improvement &amp; inspection</span></button>
+    </div>
+
+    <div class="stage-panel" id="panel" role="tabpanel" aria-labelledby="tab-0">
+      <div>
+        <h3 id="pTitle"></h3>
+        <p id="pText"></p>
+        <div class="chips" id="pChips"></div>
+      </div>
+      <div>
+        <h4>What I contribute</h4>
+        <ul id="pList"></ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section class="section" id="skills">
+  <div class="wrap">
+    <p class="eyebrow">Toolkit</p>
+    <h2 class="h2">Frameworks and methods I work with.</h2>
+    <div class="skills">
+      <div class="skill-col"><small>Quality systems</small><h3>Run the system</h3>
+        <ul><li>GMP and cGMP</li><li>Deviation and CAPA management</li><li>Change control</li><li>Internal and supplier audits</li><li>Document and data integrity control</li></ul></div>
+      <div class="skill-col"><small>Process</small><h3>Prove the process</h3>
+        <ul><li>IQ / OQ / PQ</li><li>Process and cleaning validation</li><li>Scale-up and tech transfer</li><li>Statistical process control</li><li>Design of experiments</li></ul></div>
+      <div class="skill-col"><small>Improvement</small><h3>Improve the process</h3>
+        <ul><li>Lean and Six Sigma (DMAIC)</li><li>FMEA and risk assessment</li><li>5 Why and Ishikawa</li><li>PDCA cycles</li><li>Process capability (Cp, Cpk)</li></ul></div>
+      <div class="skill-col"><small>Standards</small><h3>Speak the language</h3>
+        <ul><li>ICH Q8, Q9, Q10</li><li>ISO 9001</li><li>ISO 22716 (cosmetics GMP)</li><li>WHO and national GMP guidelines</li><li>Regulatory inspection practice</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<!-- WORK -->
+<section class="section" id="work" style="padding-top:0">
+  <div class="wrap">
+    <div class="work-head">
+      <div>
+        <p class="eyebrow">Selected work</p>
+        <h2 class="h2">Problems solved, in plain terms.</h2>
+      </div>
+      <div class="filters" role="group" aria-label="Filter projects by sector">
+        <button class="filter" type="button" data-f="all" aria-pressed="true">All</button>
+        <button class="filter" type="button" data-f="pharma" aria-pressed="false">Pharmaceutical</button>
+        <button class="filter" type="button" data-f="cosme" aria-pressed="false">Cosmeceutical</button>
+      </div>
+    </div>
+
+    <div class="projects" id="projects">
+      <article class="proj" data-domain="pharma">
+        <div class="thumb t"><svg viewBox="0 0 160 100" role="img" aria-label="Bar chart trending down">
+          <line class="s-line" x1="12" y1="88" x2="148" y2="88"/>
+          <rect class="s-fill-t" x="20" y="22" width="20" height="66" rx="3"/><rect class="s-fill-t" x="50" y="34" width="20" height="54" rx="3"/><rect class="s-fill-t" x="80" y="48" width="20" height="40" rx="3"/><rect class="s-fill-t" x="110" y="62" width="20" height="26" rx="3"/>
+          <path class="s-line" d="M24 14L120 50" style="stroke:var(--amber);stroke-width:3"/><path class="s-line" d="M108 46L122 51L114 63" style="stroke:var(--amber);stroke-width:3"/>
+        </svg></div>
+        <div class="proj-body">
+          <p class="tag">Pharmaceutical · Quality systems</p>
+          <h3>Cutting repeat deviations on a solid-dose line</h3>
+          <dl class="cas">
+            <div><dt>Challenge</dt><dd>The same deviation types kept returning, and closures were slow.</dd></div>
+            <div><dt>Approach</dt><dd>Trended two years of records, ran 5 Why and fishbone sessions with operators, rewrote the SOPs that caused confusion and added CAPA effectiveness checks.</dd></div>
+            <div><dt>Outcome</dt><dd>Fewer repeat events, faster closure and cleaner records at inspection.</dd></div>
+          </dl>
+        </div>
+      </article>
+
+      <article class="proj" data-domain="pharma">
+        <div class="thumb a"><svg viewBox="0 0 160 100" role="img" aria-label="Clipboard with checkmarks">
+          <rect class="s-surf" x="48" y="14" width="64" height="80" rx="7"/><rect class="s-teal" x="64" y="8" width="32" height="14" rx="5"/>
+          <path class="s-line" d="M58 40l5 5 9-10M58 58l5 5 9-10M58 76l5 5 9-10" style="stroke:var(--pass);stroke-width:3"/>
+          <path class="s-line" d="M80 40h22M80 58h22M80 76h22"/>
+        </svg></div>
+        <div class="proj-body">
+          <p class="tag">Pharmaceutical · Validation</p>
+          <h3>A risk-based validation lifecycle that auditors could follow</h3>
+          <dl class="cas">
+            <div><dt>Challenge</dt><dd>Validation documents were inconsistent and hard to defend.</dd></div>
+            <div><dt>Approach</dt><dd>Wrote a validation master plan, standard protocol templates and a worst-case rationale for process and cleaning validation.</dd></div>
+            <div><dt>Outcome</dt><dd>A traceable package from requirement to report, ready for inspection.</dd></div>
+          </dl>
+        </div>
+      </article>
+
+      <article class="proj" data-domain="cosme">
+        <div class="thumb r"><svg viewBox="0 0 160 100" role="img" aria-label="Beaker with droplets">
+          <defs><clipPath id="emClip"><path d="M52 20V80Q52 88 60 88H100Q108 88 108 80V20Z"/></clipPath></defs>
+          <path class="s-glass" d="M52 20V80Q52 88 60 88H100Q108 88 108 80V20Z"/>
+          <g clip-path="url(#emClip)"><rect class="s-lr" x="50" y="46" width="60" height="44"/>
+            <circle cx="66" cy="62" r="5" style="fill:#fff;opacity:.7"/><circle cx="82" cy="72" r="7" style="fill:#fff;opacity:.7"/><circle cx="96" cy="58" r="4" style="fill:#fff;opacity:.7"/><circle cx="90" cy="78" r="3.5" style="fill:#fff;opacity:.7"/><circle cx="70" cy="78" r="3" style="fill:#fff;opacity:.7"/></g>
+          <path class="s-line" d="M46 16H62M98 16H114M52 20V80Q52 88 60 88H100Q108 88 108 80V20"/>
+        </svg></div>
+        <div class="proj-body">
+          <p class="tag">Cosmeceutical · Process</p>
+          <h3>Stabilising an emulsion through scale-up</h3>
+          <dl class="cas">
+            <div><dt>Challenge</dt><dd>Viscosity and phase behaviour changed between pilot and commercial batches.</dd></div>
+            <div><dt>Approach</dt><dd>Identified critical process parameters, ran a designed experiment on mixing speed and temperature, and set in-process controls.</dd></div>
+            <div><dt>Outcome</dt><dd>Tighter batch-to-batch consistency and a repeatable transfer procedure.</dd></div>
+          </dl>
+        </div>
+      </article>
+
+      <article class="proj" data-domain="cosme">
+        <div class="thumb t"><svg viewBox="0 0 160 100" role="img" aria-label="Shield with checkmark">
+          <path class="s-surf" d="M80 10L118 24V52Q118 78 80 92Q42 78 42 52V24Z"/>
+          <path class="s-line" d="M62 50l12 12 24-26" style="stroke:var(--pass);stroke-width:5"/>
+        </svg></div>
+        <div class="proj-body">
+          <p class="tag">Cosmeceutical · Compliance</p>
+          <h3>Getting a site audit-ready for ISO 22716</h3>
+          <dl class="cas">
+            <div><dt>Challenge</dt><dd>A growing product range outpaced the quality documentation.</dd></div>
+            <div><dt>Approach</dt><dd>Ran a gap assessment, rebuilt the document hierarchy, set up supplier controls and trained the teams.</dd></div>
+            <div><dt>Outcome</dt><dd>A working quality system and a calmer audit.</dd></div>
+          </dl>
+        </div>
+      </article>
+
+      <article class="proj" data-domain="both">
+        <div class="thumb a"><svg viewBox="0 0 160 100" role="img" aria-label="Shipping box">
+          <path class="s-cream" d="M80 14L124 32V72L80 90L36 72V32Z"/>
+          <path class="s-line" d="M36 32L80 50L124 32M80 50V90"/>
+          <path class="s-teal" d="M58 23L102 41V52L58 34Z"/>
+        </svg></div>
+        <div class="proj-body">
+          <p class="tag">Both sectors · Supply chain</p>
+          <h3>A supplier qualification programme ranked by risk</h3>
+          <dl class="cas">
+            <div><dt>Challenge</dt><dd>Every supplier got the same attention, whatever the risk.</dd></div>
+            <div><dt>Approach</dt><dd>Scored suppliers on material criticality and history, matched audit depth to score and added a quarterly scorecard.</dd></div>
+            <div><dt>Outcome</dt><dd>Effort moved to the materials that matter, with a clear record for each.</dd></div>
+          </dl>
+        </div>
+      </article>
+
+      <article class="proj" data-domain="both">
+        <div class="thumb r"><svg viewBox="0 0 160 100" role="img" aria-label="Control chart with upper and lower limits">
+          <line class="s-line s-dash" x1="10" y1="20" x2="150" y2="20" style="stroke:var(--rose)"/><line class="s-line s-dash" x1="10" y1="80" x2="150" y2="80" style="stroke:var(--rose)"/><line class="s-line" x1="10" y1="50" x2="150" y2="50" style="opacity:.5"/>
+          <polyline class="s-line" points="14,54 34,44 54,58 74,46 94,52 114,36 134,56" style="stroke:var(--teal);stroke-width:3"/>
+          <circle class="s-fill-t" cx="14" cy="54" r="4"/><circle class="s-fill-t" cx="34" cy="44" r="4"/><circle class="s-fill-t" cx="54" cy="58" r="4"/><circle class="s-fill-t" cx="74" cy="46" r="4"/><circle class="s-fill-t" cx="94" cy="52" r="4"/><circle class="s-fill-t" cx="114" cy="36" r="4"/><circle class="s-fill-a" cx="134" cy="56" r="5"/>
+        </svg></div>
+        <div class="proj-body">
+          <p class="tag">Both sectors · Data</p>
+          <h3>Control charts that operators actually use</h3>
+          <dl class="cas">
+            <div><dt>Challenge</dt><dd>Process data was recorded but rarely reviewed until a batch failed.</dd></div>
+            <div><dt>Approach</dt><dd>Chose the critical in-process parameters, set control limits and capability targets, and agreed simple alert rules with the shift teams.</dd></div>
+            <div><dt>Outcome</dt><dd>Drift caught early, and a shared view of process health.</dd></div>
+          </dl>
+        </div>
+      </article>
+    </div>
+    <p class="note">Summaries describe the type of work and omit confidential product and site details.</p>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="section contact" id="contact">
+  <div class="wrap contact-grid">
+    <div>
+      <p class="eyebrow">Contact</p>
+      <h2>Let's make quality easier.</h2>
+      <p class="lead">I am open to quality assurance, process engineering, validation and quality systems roles in pharmaceutical and cosmeceutical manufacturing. Send a note and I will reply within two working days.</p>
+    </div>
+    <div class="cards">
+      <div class="ccard"><div><small>Email</small><strong id="cEmail">your.name@example.com</strong></div><button class="copy" type="button" data-target="cEmail">Copy</button></div>
+      <div class="ccard"><div><small>LinkedIn</small><strong id="cLi">linkedin.com/in/your-name</strong></div><button class="copy" type="button" data-target="cLi">Copy</button></div>
+      <div class="ccard"><div><small>Open to</small><strong>QA · Process engineering · Validation · QMS leadership</strong></div></div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-in">
+    <span>© 2026 Your Name. Chemical engineer, quality professional.</span>
+    <a href="#top">Back to top ↑</a>
+  </div>
+</footer>
+<p class="sr" id="live" role="status" aria-live="polite"></p>
+
+<script>
+(function(){
+  var root=document.documentElement;
+
+  /* Theme */
+  function effective(){var t=root.getAttribute('data-theme');if(t)return t;return window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}
+  try{var saved=localStorage.getItem('portfolio-theme');if(saved==='dark'||saved==='light')root.setAttribute('data-theme',saved);}catch(e){}
+  document.getElementById('themeBtn').addEventListener('click',function(){
+    var next=effective()==='dark'?'light':'dark';
+    root.setAttribute('data-theme',next);
+    try{localStorage.setItem('portfolio-theme',next);}catch(e){}
+  });
+
+  /* Mobile menu */
+  var head=document.querySelector('.site-head'),burger=document.getElementById('burger');
+  function closeMenu(){head.classList.remove('open');burger.setAttribute('aria-expanded','false');burger.setAttribute('aria-label','Open menu');}
+  burger.addEventListener('click',function(){
+    var open=head.classList.toggle('open');
+    burger.setAttribute('aria-expanded',String(open));
+    burger.setAttribute('aria-label',open?'Close menu':'Open menu');
+  });
+  document.querySelectorAll('#menu a').forEach(function(a){a.addEventListener('click',closeMenu);});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')closeMenu();});
+
+  /* Active section in nav */
+  var links={};document.querySelectorAll('#menu a').forEach(function(a){links[a.getAttribute('href').slice(1)]=a;});
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if(en.isIntersecting){
+          Object.keys(links).forEach(function(k){links[k].removeAttribute('aria-current');});
+          var l=links[en.target.id];if(l)l.setAttribute('aria-current','true');
+        }
+      });
+    },{rootMargin:'-40% 0px -55% 0px'});
+    ['about','domains','experience','process','work','contact'].forEach(function(id){var el=document.getElementById(id);if(el)io.observe(el);});
+  }
+
+  /* Lifecycle tabs */
+  var stages=[
+    {t:'Development & tech transfer',p:'Quality starts before the first commercial batch. I work with R&D to define what must be controlled, then write transfer packages that let a plant repeat the lab result.',
+     l:['Define critical quality attributes and process parameters with R&D','Run risk assessments before scale-up, not after a failure','Write transfer protocols and acceptance criteria that sites can execute'],
+     c:['QbD','FMEA','ICH Q8 / Q9','DoE','Tech transfer']},
+    {t:'Materials & suppliers',p:'A process is only as stable as its inputs. I qualify suppliers on risk and set specifications that test what actually affects the product.',
+     l:['Risk-rank materials and suppliers, then match audit depth to risk','Set specifications and incoming test plans with the lab','Trend supplier performance and act on drift early'],
+     c:['Supplier audits','Specifications','Scorecards','CoA verification']},
+    {t:'Manufacturing & validation',p:'On the floor, I make the compliant way the easy way. Validation shows the process works; clear batch records and in-process controls keep it that way.',
+     l:['Execute and report IQ, OQ and PQ with defensible acceptance criteria','Design process and cleaning validation around worst cases','Build batch records that operators can follow without guessing'],
+     c:['IQ / OQ / PQ','Cleaning validation','SPC','Batch records']},
+    {t:'Release & stability',p:'Before a batch leaves, the record must tell a complete story. After release, stability data keeps proving the product holds up.',
+     l:['Review batch records and close deviations before disposition','Investigate OOS and OOT results to a real root cause','Monitor stability programmes and report trends'],
+     c:['OOS / OOT','Stability','Batch disposition','CoA']},
+    {t:'Improvement & inspection readiness',p:'The system should improve on its own. I use data to decide what to fix, check that fixes work, and keep the site ready for any inspector on any day.',
+     l:['Check CAPA effectiveness instead of only closing actions','Run internal audits that find problems before regulators do','Present trends at management review and agree the next priorities'],
+     c:['CAPA','Internal audit','PDCA','Management review','Lean Six Sigma']}
+  ];
+  var tabs=Array.prototype.slice.call(document.querySelectorAll('.stage')),panel=document.getElementById('panel');
+  function show(i){
+    tabs.forEach(function(t,k){t.setAttribute('aria-selected',String(k===i));t.tabIndex=k===i?0:-1;});
+    var s=stages[i];
+    panel.setAttribute('aria-labelledby','tab-'+i);
+    document.getElementById('pTitle').textContent=s.t;
+    document.getElementById('pText').textContent=s.p;
+    var list=document.getElementById('pList');list.innerHTML='';
+    s.l.forEach(function(x){var li=document.createElement('li');li.textContent=x;list.appendChild(li);});
+    var chips=document.getElementById('pChips');chips.innerHTML='';
+    s.c.forEach(function(x){var sp=document.createElement('span');sp.className='chip';sp.textContent=x;chips.appendChild(sp);});
+  }
+  tabs.forEach(function(t,i){
+    t.addEventListener('click',function(){show(i);});
+    t.addEventListener('keydown',function(e){
+      var n=null;
+      if(e.key==='ArrowRight'||e.key==='ArrowDown')n=(i+1)%tabs.length;
+      if(e.key==='ArrowLeft'||e.key==='ArrowUp')n=(i-1+tabs.length)%tabs.length;
+      if(e.key==='Home')n=0;if(e.key==='End')n=tabs.length-1;
+      if(n!==null){e.preventDefault();show(n);tabs[n].focus();}
+    });
+  });
+  show(0);
+
+  /* Project filters */
+  var fbtn=document.querySelectorAll('.filter'),cards=document.querySelectorAll('.proj');
+  fbtn.forEach(function(b){
+    b.addEventListener('click',function(){
+      var f=b.getAttribute('data-f');
+      fbtn.forEach(function(x){x.setAttribute('aria-pressed',String(x===b));});
+      cards.forEach(function(c){
+        var d=c.getAttribute('data-domain');
+        c.hidden=!(f==='all'||d===f||d==='both');
+      });
+    });
+  });
+
+  /* Copy buttons */
+  var live=document.getElementById('live');
+  document.querySelectorAll('.copy').forEach(function(btn){
+    btn.addEventListener('click',function(){
+      var el=document.getElementById(btn.getAttribute('data-target')),txt=el.textContent.trim();
+      function ok(){btn.textContent='Copied';btn.classList.add('done');live.textContent='Copied '+txt;setTimeout(function(){btn.textContent='Copy';btn.classList.remove('done');},1800);}
+      function fallback(){
+        var r=document.createRange();r.selectNodeContents(el);var s=window.getSelection();s.removeAllRanges();s.addRange(r);
+        btn.textContent='Selected';setTimeout(function(){btn.textContent='Copy';},1800);
+      }
+      try{navigator.clipboard.writeText(txt).then(ok,fallback);}catch(e){fallback();}
+    });
+  });
+})();
+</script>
+
+</body></html>
